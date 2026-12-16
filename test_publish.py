@@ -26,6 +26,8 @@ def _rows(n_days=8):
         rows.append([ts, "stadtbahn", "x", "Hbf", "66", "", "", "", "0", "OK"])
         rows.append([ts, "stadtbahn", "x", "Hbf", "BE68", "", "", "", "20", "OK"])
         rows.append([ts, "kaserne", "y", "Stadthaus", "603", "", "", "", "2", "OK"])
+        rows.append([ts, "stadtbahn", "x", "Hbf", "RE 5", "", "", "", "10", "OK"])
+        rows.append([ts, "beuel", "z", "Beuel Bf", "S12", "", "", "", "6", "OK"])
     return rows
 
 
@@ -62,14 +64,27 @@ def test_7tage_stadtbahn_ohne_ersatz():
     assert r["available"]
     assert r["stadtbahn"]["avg_delay_min"] == 0          # nur Linie 66
     assert r["stadtbahn_ersatz"]["avg_delay_min"] == 20  # additiver Schluessel
-    assert r["gesamt"]["n"] == 21   # 7 Tage im Fenster x 3, Gesamt inkl. Ersatz
+    assert r["gesamt"]["n"] == 35   # 7 Tage x 5, Gesamt inkl. Ersatz und DB
+    assert r["stadtbahn_db"]["avg_delay_min"] == 10      # RE 5 additiv
+    assert r["beuel_db"]["avg_delay_min"] == 6           # S12 additiv
+    assert "beuel" not in r                              # nur DB in beuel -> kein Busschluessel
 
 
 def test_2h_ersatz_zaehlt_als_bus():
     r = _with_csv(lambda: publish.compute_recent_oepnv(2))
     assert r["bahn"]["n"] == 1 and r["bahn"]["avg_delay_min"] == 0
-    assert r["bus"]["n"] == 2                            # 603 + BE68
-    assert r["n"] == 3
+    assert r["bus"]["n"] == 2                            # 603 + BE68, ohne S12
+    assert r["db"]["n"] == 2                             # RE 5 + S12
+    assert r["n"] == 5                                   # Aggregat unveraendert inkl. DB
+
+
+def test_ist_db_zug():
+    for l in ("S12", "S 19", "RB27", "RB 48", "RE8", "RE 5", "IC 2040 InterCity",
+              "ICE 22 InterCityExpress", "NJ 402", "s13"):
+        assert publish._ist_db_zug(l), l
+    for l in ("SB60", "SEV RB27", "SEV RE8S", "BE68", "STR 35703 Strassenbahn",
+              "E", "N4", "66", "603", "", "117"):
+        assert not publish._ist_db_zug(l), l
 
 
 if __name__ == "__main__":

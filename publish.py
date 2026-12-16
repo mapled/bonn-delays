@@ -14,6 +14,7 @@ Wird nach collect.py ausgeführt (GitHub Actions).
 import csv
 import json
 import os
+import re
 import statistics
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -76,6 +77,19 @@ def _ist_ersatzverkehr(line: str) -> bool:
 
 
 _KVB_ERSATZ_OHNE_PRAEFIX = {"116", "118"}
+
+
+# Fern- und Regionalzuege der DB (S, RB, RE, IC, ICE, NJ …). EFA liefert sie an
+# Bonn Hbf (61101, Korridor stadtbahn, seit Juli 5–6 % der Zeilen, Ø 8–11 Min
+# Verspaetung) und seit der S13-Eroeffnung 13.12.2026 an Beuel Bf (65101).
+# Sie gehoeren weder in den Stadtbahn- noch in den Bus-Wert (Beleg
+# beleg_db_filter_2026-12-16.md). „SB60" (Schnellbus) und „SEV RB27"
+# (Ersatzbus) passen bewusst NICHT: nach dem Kuerzel muss eine Ziffer folgen.
+_DB_ZUG = re.compile(r"^(S|RB|RE|IRE|IC|ICE|EC|ECE|NJ|EN|FLX|TGV|THA)\s?\d")
+
+
+def _ist_db_zug(line: str) -> bool:
+    return bool(_DB_ZUG.match((line or "").strip().upper()))
 
 
 def _fetch_stop_delays(stop_id: str) -> list[tuple[str, float]]:
@@ -141,6 +155,8 @@ def fetch_oepnv_delays() -> dict:
                     all_delays.append(d)
                     if corridor == "stadtbahn" and _ist_ersatzverkehr(line):
                         continue   # Ersatzbus nicht als Stadtbahn werten
+                    if _ist_db_zug(line):
+                        continue   # DB-Zug weder Stadtbahn noch Bus
                     cor_delays.append(d)
             except Exception as e:
                 print(f"  EFA FEHLER {stop_id}: {e}")
@@ -233,6 +249,8 @@ def compute_7day_avg() -> dict:
                         cor = row["corridor"]
                         if cor == "stadtbahn" and _ist_ersatzverkehr(row.get("line", "")):
                             cor = "stadtbahn_ersatz"   # additiver Schluessel (I6)
+                        elif _ist_db_zug(row.get("line", "")):
+                            cor = cor + "_db"          # additiver Schluessel (I6)
                         delays_by_corridor.setdefault(cor, []).append(d)
                         all_delays.append(d)
                         by_hour.setdefault(ts.hour, []).append(d)
@@ -274,6 +292,7 @@ def compute_recent_oepnv(hours: int = 2) -> dict:
     delays: list[float] = []
     bus: list[float] = []
     bahn: list[float] = []
+    db: list[float] = []
     for csv_path in sorted(DATA_DIR.glob("delays_*.csv")):
         try:
             with open(csv_path, encoding="utf-8") as f:
@@ -286,8 +305,12 @@ def compute_recent_oepnv(hours: int = 2) -> dict:
                         if not (ARTIFACT_MIN <= d <= ARTIFACT_MAX):
                             continue
                         delays.append(d)
+                        line = row.get("line", "")
+                        if _ist_db_zug(line):
+                            db.append(d)       # weder Bus noch Bahn
+                            continue
                         ist_bahn = (row["corridor"] == "stadtbahn"
-                                    and not _ist_ersatzverkehr(row.get("line", "")))
+                                    and not _ist_ersatzverkehr(line))
                         (bahn if ist_bahn else bus).append(d)
                     except Exception:
                         pass
@@ -300,6 +323,7 @@ def compute_recent_oepnv(hours: int = 2) -> dict:
     s["window_hours"] = hours
     s["bus"]  = _delay_stats(bus)       # Bus = alle Korridore außer Stadtbahn + Ersatzbusse
     s["bahn"] = _delay_stats(bahn)      # Bahn = Stadtbahn (U-Tunnel)
+    s["db"]   = _delay_stats(db)        # DB-Zuege (S/RB/RE/IC/ICE), additiv
     return s
 
 
