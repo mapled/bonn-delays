@@ -182,3 +182,6 @@ collected_at,route_id,route_name,current_min,avg_min,delta_min,status
 2026-12-23T01:30:16Z,12,A59 → Kennedybrücke,5.6,9.3,-3.7,fast
 2026-12-23T01:30:16Z,149,Kennedybrücke → A59,7.8,6.2,1.6,moderate
 2026-12-23T01:30:16Z,14,Kölnstr. → Bertha,6,7.8,-1.8,fast
+2026-12-23T07:37:54Z,12,A59 → Kennedybrücke,5,9.3,-4.3,fast
+2026-12-23T07:37:54Z,149,Kennedybrücke → A59,7.8,6.2,1.6,moderate
+2026-12-23T07:37:54Z,14,Kölnstr. → Bertha,5.2,7.8,-2.6,fast
