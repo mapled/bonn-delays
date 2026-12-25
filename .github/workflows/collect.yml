@@ -31,14 +31,14 @@ jobs:
           EXTRA_STOP_IDS: ${{ secrets.EXTRA_STOP_IDS }}
           DATA_DIR: data
         run: |
-          curl -sO https://raw.githubusercontent.com/${{ github.repository }}/main/collect.py
+          curl -fsSL --retry 5 --retry-all-errors -O https://raw.githubusercontent.com/${{ github.repository }}/main/collect.py
           python collect.py
 
       - name: Publish current.json
         env:
           DATA_DIR: data
         run: |
-          curl -sO https://raw.githubusercontent.com/${{ github.repository }}/main/publish.py
+          curl -fsSL --retry 5 --retry-all-errors -O https://raw.githubusercontent.com/${{ github.repository }}/main/publish.py
           python publish.py
 
       - name: Commit
