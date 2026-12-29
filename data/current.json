@@ -1,104 +1,104 @@
 {
-  "updated_at": "2026-12-29T11:31:58Z",
+  "updated_at": "2026-12-29T19:00:48Z",
   "oepnv_aktuell": {
     "median_delay_min": 0.0,
-    "avg_delay_min": 1.94,
-    "pct_on_time": 83.2,
-    "pct_over_3min": 7.3,
-    "pct_over_5min": 6.8,
-    "delay_when_late_median": 3.0,
-    "delay_when_late_avg": 11.1,
-    "n_departures": 220,
+    "avg_delay_min": 0.82,
+    "pct_on_time": 89.4,
+    "pct_over_3min": 6.9,
+    "pct_over_5min": 1.4,
+    "delay_when_late_median": 4.0,
+    "delay_when_late_avg": 7.4,
+    "n_departures": 218,
     "stadtbahn": {
-      "n": 39,
+      "n": 37,
       "median_delay_min": 0.0,
-      "avg_delay_min": 1.44,
-      "pct_on_time": 94.9,
-      "pct_over_3min": 2.6,
-      "pct_over_5min": 2.6,
-      "delay_when_late_median": 26.0,
-      "delay_when_late_avg": 26.0
+      "avg_delay_min": 0.19,
+      "pct_on_time": 94.6,
+      "pct_over_3min": 2.7,
+      "pct_over_5min": 0.0,
+      "delay_when_late_median": 3.0,
+      "delay_when_late_avg": 3.0
     },
     "kaserne": {
       "n": 40,
       "median_delay_min": 0.0,
-      "avg_delay_min": 3.17,
-      "pct_on_time": 70.0,
+      "avg_delay_min": 1.82,
+      "pct_on_time": 80.0,
       "pct_over_3min": 12.5,
-      "pct_over_5min": 12.5,
-      "delay_when_late_median": 3.0,
-      "delay_when_late_avg": 10.3
+      "pct_over_5min": 2.5,
+      "delay_when_late_median": 4.0,
+      "delay_when_late_avg": 8.9
     },
     "b56": {
       "n": 40,
       "median_delay_min": 0.0,
-      "avg_delay_min": 1.68,
-      "pct_on_time": 80.0,
+      "avg_delay_min": 0.42,
+      "pct_on_time": 90.0,
       "pct_over_3min": 7.5,
-      "pct_over_5min": 7.5,
-      "delay_when_late_median": 3.0,
-      "delay_when_late_avg": 7.9
+      "pct_over_5min": 0.0,
+      "delay_when_late_median": 4.5,
+      "delay_when_late_avg": 4.0
     },
     "beuel": {
-      "n": 36,
+      "n": 34,
       "median_delay_min": 0.0,
-      "avg_delay_min": 0.28,
-      "pct_on_time": 88.9,
+      "avg_delay_min": 0.03,
+      "pct_on_time": 100.0,
       "pct_over_3min": 0.0,
       "pct_over_5min": 0.0,
-      "delay_when_late_median": 2.5,
-      "delay_when_late_avg": 2.5
+      "delay_when_late_median": 0,
+      "delay_when_late_avg": 0
     }
   },
   "oepnv_2h": {
-    "n": 390,
+    "n": 388,
     "median_delay_min": 0.0,
-    "avg_delay_min": 1.2,
-    "pct_on_time": 90.0,
-    "pct_over_3min": 4.6,
-    "pct_over_5min": 4.1,
-    "delay_when_late_median": 3.0,
-    "delay_when_late_avg": 11.4,
+    "avg_delay_min": 0.51,
+    "pct_on_time": 92.3,
+    "pct_over_3min": 3.9,
+    "pct_over_5min": 0.8,
+    "delay_when_late_median": 3.5,
+    "delay_when_late_avg": 6.2,
     "available": true,
     "window_hours": 2,
     "bus": {
-      "n": 322,
+      "n": 317,
       "median_delay_min": 0.0,
-      "avg_delay_min": 1.13,
-      "pct_on_time": 90.1,
-      "pct_over_3min": 4.0,
-      "pct_over_5min": 3.7,
-      "delay_when_late_median": 3.0,
-      "delay_when_late_avg": 10.8
+      "avg_delay_min": 0.52,
+      "pct_on_time": 93.1,
+      "pct_over_3min": 3.5,
+      "pct_over_5min": 0.6,
+      "delay_when_late_median": 3.5,
+      "delay_when_late_avg": 7.1
     },
     "bahn": {
-      "n": 58,
+      "n": 55,
       "median_delay_min": 0.0,
-      "avg_delay_min": 0.98,
-      "pct_on_time": 96.6,
-      "pct_over_3min": 1.7,
-      "pct_over_5min": 1.7,
-      "delay_when_late_median": 26.0,
-      "delay_when_late_avg": 26.0
+      "avg_delay_min": 0.25,
+      "pct_on_time": 94.5,
+      "pct_over_3min": 3.6,
+      "pct_over_5min": 1.8,
+      "delay_when_late_median": 4.0,
+      "delay_when_late_avg": 4.3
     },
     "db": {
-      "n": 10,
-      "median_delay_min": 1.0,
-      "avg_delay_min": 4.5,
-      "pct_on_time": 50.0,
-      "pct_over_3min": 40.0,
-      "pct_over_5min": 30.0,
-      "delay_when_late_median": 6.0,
-      "delay_when_late_avg": 9.0
+      "n": 16,
+      "median_delay_min": 0.0,
+      "avg_delay_min": 1.12,
+      "pct_on_time": 68.8,
+      "pct_over_3min": 12.5,
+      "pct_over_5min": 0.0,
+      "delay_when_late_median": 3.0,
+      "delay_when_late_avg": 3.6
     }
   },
   "miv": {
     "12": {
       "name": "A59 → Kennedybrücke",
-      "current_min": 10.6,
+      "current_min": 6,
       "avg_min": 9.3,
-      "delta_min": 1.3,
-      "status": "moderate"
+      "delta_min": -3.3,
+      "status": "fast"
     },
     "149": {
       "name": "Kennedybrücke → A59",
@@ -109,114 +109,114 @@
     },
     "14": {
       "name": "Kölnstr. → Bertha",
-      "current_min": 8.5,
+      "current_min": 5.8,
       "avg_min": 7.8,
-      "delta_min": 0.7,
-      "status": "moderate"
+      "delta_min": -2.0,
+      "status": "fast"
     }
   },
   "oepnv_7tage": {
     "available": true,
     "days_collected": 8,
     "innenstadt": {
-      "n": 2559,
+      "n": 2560,
       "median_delay_min": 0.0,
-      "avg_delay_min": 0.44,
-      "pct_on_time": 93.4,
-      "pct_over_3min": 2.3,
-      "pct_over_5min": 1.2,
+      "avg_delay_min": 0.41,
+      "pct_on_time": 94.0,
+      "pct_over_3min": 2.0,
+      "pct_over_5min": 1.0,
       "delay_when_late_median": 3.0,
-      "delay_when_late_avg": 5.8
+      "delay_when_late_avg": 5.9
     },
     "innenstadt_db": {
-      "n": 134,
+      "n": 132,
       "median_delay_min": 0.0,
-      "avg_delay_min": 4.0,
-      "pct_on_time": 73.9,
-      "pct_over_3min": 21.6,
-      "pct_over_5min": 20.1,
-      "delay_when_late_median": 10.0,
-      "delay_when_late_avg": 15.2
+      "avg_delay_min": 3.33,
+      "pct_on_time": 75.0,
+      "pct_over_3min": 19.7,
+      "pct_over_5min": 17.4,
+      "delay_when_late_median": 9.0,
+      "delay_when_late_avg": 13.2
     },
     "Kasernenstr_bleibt": {
       "n": 1799,
       "median_delay_min": 0.0,
-      "avg_delay_min": 0.52,
-      "pct_on_time": 92.2,
-      "pct_over_3min": 2.8,
-      "pct_over_5min": 1.5,
+      "avg_delay_min": 0.5,
+      "pct_on_time": 92.6,
+      "pct_over_3min": 2.7,
+      "pct_over_5min": 1.3,
       "delay_when_late_median": 3.0,
-      "delay_when_late_avg": 5.7
+      "delay_when_late_avg": 5.8
     },
     "Adenauerallee_ref": {
       "n": 1800,
       "median_delay_min": 0.0,
-      "avg_delay_min": 0.24,
-      "pct_on_time": 96.3,
-      "pct_over_3min": 1.5,
-      "pct_over_5min": 1.0,
-      "delay_when_late_median": 3.0,
-      "delay_when_late_avg": 5.7
+      "avg_delay_min": 0.16,
+      "pct_on_time": 97.1,
+      "pct_over_3min": 0.9,
+      "pct_over_5min": 0.6,
+      "delay_when_late_median": 2.5,
+      "delay_when_late_avg": 4.5
     },
     "B56_entfaellt": {
       "n": 1800,
       "median_delay_min": 0.0,
-      "avg_delay_min": 0.4,
-      "pct_on_time": 95.6,
-      "pct_over_3min": 2.1,
-      "pct_over_5min": 1.3,
+      "avg_delay_min": 0.33,
+      "pct_on_time": 96.1,
+      "pct_over_3min": 1.7,
+      "pct_over_5min": 0.9,
       "delay_when_late_median": 3.0,
-      "delay_when_late_avg": 7.9
+      "delay_when_late_avg": 7.3
     },
     "stadtbahn_db": {
-      "n": 134,
+      "n": 132,
       "median_delay_min": 0.0,
-      "avg_delay_min": 4.21,
-      "pct_on_time": 73.1,
-      "pct_over_3min": 22.4,
-      "pct_over_5min": 20.9,
-      "delay_when_late_median": 10.0,
-      "delay_when_late_avg": 15.6
+      "avg_delay_min": 3.55,
+      "pct_on_time": 74.2,
+      "pct_over_3min": 20.5,
+      "pct_over_5min": 18.2,
+      "delay_when_late_median": 9.0,
+      "delay_when_late_avg": 13.6
     },
     "stadtbahn": {
-      "n": 1660,
+      "n": 1661,
       "median_delay_min": 0.0,
-      "avg_delay_min": 0.29,
-      "pct_on_time": 95.4,
-      "pct_over_3min": 1.4,
-      "pct_over_5min": 0.9,
+      "avg_delay_min": 0.23,
+      "pct_on_time": 96.0,
+      "pct_over_3min": 1.1,
+      "pct_over_5min": 0.7,
       "delay_when_late_median": 2.0,
-      "delay_when_late_avg": 5.3
+      "delay_when_late_avg": 5.0
     },
     "beuel": {
-      "n": 1563,
+      "n": 1560,
       "median_delay_min": 0.0,
-      "avg_delay_min": 0.13,
-      "pct_on_time": 96.9,
-      "pct_over_3min": 0.7,
-      "pct_over_5min": 0.6,
+      "avg_delay_min": 0.1,
+      "pct_on_time": 97.3,
+      "pct_over_3min": 0.5,
+      "pct_over_5min": 0.4,
       "delay_when_late_median": 2.0,
-      "delay_when_late_avg": 3.2
+      "delay_when_late_avg": 2.9
     },
     "beuel_db": {
-      "n": 237,
+      "n": 240,
       "median_delay_min": 0.0,
-      "avg_delay_min": 0.82,
-      "pct_on_time": 89.0,
-      "pct_over_3min": 5.9,
-      "pct_over_5min": 3.8,
+      "avg_delay_min": 0.75,
+      "pct_on_time": 89.6,
+      "pct_over_3min": 5.4,
+      "pct_over_5min": 3.3,
       "delay_when_late_median": 4.0,
-      "delay_when_late_avg": 7.4
+      "delay_when_late_avg": 7.1
     },
     "gesamt": {
-      "n": 11686,
+      "n": 11684,
       "median_delay_min": 0.0,
-      "avg_delay_min": 0.44,
-      "pct_on_time": 94.2,
-      "pct_over_3min": 2.4,
-      "pct_over_5min": 1.6,
+      "avg_delay_min": 0.38,
+      "pct_on_time": 94.8,
+      "pct_over_3min": 2.0,
+      "pct_over_5min": 1.3,
       "delay_when_late_median": 3.0,
-      "delay_when_late_avg": 6.8
+      "delay_when_late_avg": 6.5
     },
     "byhour": {
       "0": {
@@ -279,20 +279,15 @@
         "pct_on_time": 92,
         "delay_when_late_avg": 5.2
       },
-      "16": {
-        "n": 390,
-        "pct_on_time": 75,
-        "delay_when_late_avg": 8.8
-      },
       "17": {
         "n": 390,
         "pct_on_time": 95,
         "delay_when_late_avg": 4.5
       },
       "19": {
-        "n": 780,
-        "pct_on_time": 93,
-        "delay_when_late_avg": 5.0
+        "n": 1168,
+        "pct_on_time": 92,
+        "delay_when_late_avg": 5.4
       },
       "20": {
         "n": 780,
@@ -318,9 +313,9 @@
   },
   "miv_7tage": {
     "available": true,
-    "days_collected": 8,
-    "avg_current_min": 7.8,
-    "avg_delta_min": -1.54,
+    "days_collected": 7,
+    "avg_current_min": 7.1,
+    "avg_delta_min": -2.2,
     "n": 16
   }
 }
